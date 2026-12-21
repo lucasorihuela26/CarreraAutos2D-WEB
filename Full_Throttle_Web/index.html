@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141a">
+<title>Full Throttle · Web</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="engine.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><span>FULL<span class="accent"> THROTTLE</span></span><small>WEB EDITION</small></div>
+    <div class="tools"><button class="small-button" id="sound" aria-label="Activar o silenciar sonido" aria-pressed="false">Sonido: sí</button><button class="small-button" id="pause" disabled aria-label="Pausar partida">Ⅱ Pausa</button></div>
+  </header>
+  <section class="hud" aria-label="Marcadores">
+    <div><small>PUNTOS</small><strong id="score">0</strong></div>
+    <div><small>VELOCIDAD</small><strong><span id="speed">60</span> <small>km/h</small></strong></div>
+    <div><small>RÉCORD</small><strong id="record">0</strong></div>
+    <div class="nitro-hud"><small>NITRO <span id="nitroText">50%</span></small><div class="meter" role="progressbar" aria-label="Nitro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span id="nitroFill"></span></div></div>
+  </section>
+  <section class="play-area">
+    <aside class="controls steering" aria-label="Dirección">
+      <div class="control-label">DIRECCIÓN</div>
+      <div class="control-row"><button class="control" data-action="left" aria-label="Girar a la izquierda"><span>←</span><small>IZQ.</small></button><button class="control" data-action="right" aria-label="Girar a la derecha"><span>→</span><small>DER.</small></button></div>
+    </aside>
+    <div class="stage">
+      <canvas id="track" width="520" height="600" aria-label="Pista de Full Throttle"></canvas>
+      <div id="roadAlert" class="road-alert" hidden>⚠ CAMINO ESTRECHO<br><small>Se cierra el carril derecho</small></div>
+      <div id="toast" class="toast" hidden></div>
+      <div id="overlay" class="overlay">
+        <section id="menu" class="panel">
+          <p class="mode">MODO INFINITO</p><h1>Full <em>Throttle</em></h1>
+          <p class="description">Esquivá el tráfico y superá tu récord.</p>
+          <div class="garage">
+            <button class="select-car" id="prevCar" aria-label="Vehículo anterior">‹</button>
+            <div class="car-preview"><img id="carImage" src="assets/imagenes/garaje_rojo.png" alt="Monoplaza"><div><strong id="carName">Monoplaza</strong><small id="carStats">260 km/h máx.</small></div></div>
+            <button class="select-car" id="nextCar" aria-label="Vehículo siguiente">›</button>
+          </div>
+          <button class="primary" id="start">JUGAR <span>→</span></button>
+          <p class="hint">Celular: botones táctiles · PC: flechas y espacio</p>
+        </section>
+        <section id="paused" class="panel" hidden><p class="mode">MODO INFINITO</p><h2>En pausa</h2><button class="primary" id="resume">CONTINUAR</button><button class="secondary back-menu">Volver al menú</button></section>
+        <section id="finished" class="panel" hidden><p id="finishLabel" class="mode">FIN DE CARRERA</p><h2>¡Choque!</h2><div class="result"><small>PUNTOS FINALES</small><strong id="finalScore">0</strong></div><p id="finalStats" class="description"></p><button class="primary" id="retry">VOLVER A JUGAR</button><button class="secondary back-menu">Volver al menú</button></section>
+      </div>
+    </div>
+    <aside class="controls pedals" aria-label="Pedales y nitro">
+      <div class="control-label">VELOCIDAD</div>
+      <div class="control-row"><button class="control brake" data-action="brake" aria-label="Frenar"><span>↓</span><small>FRENO</small></button><button class="control accel" data-action="accelerate" aria-label="Acelerar"><span>↑</span><small>ACEL.</small></button></div>
+      <button class="control nitro" data-action="nitro" aria-label="Activar nitro"><span>⚡</span><small>NITRO</small></button>
+    </aside>
+  </section>
+  <footer><span><b>PC:</b> ← → dirección · ↑ acelerar · ↓ frenar · Espacio nitro · P pausa</span><span id="scene">CAMPO</span></footer>
+</main>
+</body>
+</html>
